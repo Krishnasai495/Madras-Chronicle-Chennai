@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Madras Chronicle — Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:   #faf3ea;
+      --linen:   #f2e8d9;
+      --tan:     #c8956c;
+      --copper:  #a0622a;
+      --espresso:#3a1f0d;
+      --mocha:   #6b3d22;
+      --gold:    #c9a05a;
+      --shadow:  rgba(58,31,13,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--espresso);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ───── HERO ───── */
+    .hero {
+      min-height: 100vh;
+      background: var(--espresso);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(200,149,108,.18) 0%, transparent 70%);
+    }
+    .hero-logo {
+      width: 140px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 60px rgba(201,160,90,.3);
+      animation: floatIn 1.2s ease both;
+    }
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      letter-spacing: .12em;
+      margin-top: 1.4rem;
+      animation: floatIn 1.2s .3s ease both;
+    }
+    .hero-subtitle {
+      color: rgba(250,243,234,.55);
+      font-size: .85rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      margin-top: .6rem;
+      animation: floatIn 1.2s .5s ease both;
+    }
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      color: rgba(250,243,234,.4);
+      font-size: .7rem; letter-spacing: .25em; text-transform: uppercase;
+      animation: floatIn 1s 1.2s ease both;
+    }
+    .scroll-hint span { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent); }
+
+    @keyframes floatIn {
+      from { opacity:0; transform: translateY(22px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ───── NAV ───── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--espresso);
+      border-bottom: 1px solid rgba(201,160,90,.25);
+      padding: .8rem 1.5rem;
+      display: flex; gap: .5rem;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display:none; }
+    nav a {
+      color: rgba(250,243,234,.6);
+      text-decoration: none;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: .35rem .9rem;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      transition: all .25s;
+    }
+    nav a:hover, nav a.active {
+      color: var(--gold);
+      border-color: rgba(201,160,90,.4);
+    }
+
+    /* ───── LAYOUT ───── */
+    .page { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+    /* ───── SECTION HEADER ───── */
+    .section-header {
+      display: flex; align-items: center; gap: 1.4rem;
+      padding: 5rem 0 2.5rem;
+    }
+    .section-header::before, .section-header::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--copper);
+      white-space: nowrap;
+    }
+
+    /* ───── PHOTO STRIP ───── */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .photo-strip img {
+      width: 100%; aspect-ratio: 4/3;
+      object-fit: cover; border-radius: 4px;
+      box-shadow: 0 8px 30px var(--shadow);
+      transition: transform .4s ease, box-shadow .4s ease;
+      display: block;
+    }
+    .photo-strip img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 16px 50px rgba(58,31,13,.22);
+    }
+    .photo-strip.single img { max-height: 360px; }
+
+    /* ───── MENU GRID ───── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1px;
+      background: rgba(200,149,108,.15);
+      border: 1px solid rgba(200,149,108,.15);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .menu-item {
+      background: var(--cream);
+      padding: 1.3rem 1.6rem;
+      transition: background .2s;
+    }
+    .menu-item:hover { background: var(--linen); }
+
+    .item-top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    }
+    .item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--espresso);
+      flex: 1;
+    }
+    .item-price {
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--copper);
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .item-desc {
+      margin-top: .35rem;
+      font-size: .8rem;
+      color: var(--mocha);
+      line-height: 1.55;
+      opacity: .8;
+    }
+
+    /* ───── SPLIT ROW ───── */
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    @media(max-width:720px) { .split-row { grid-template-columns: 1fr; } }
+
+    .split-photo { position: relative; overflow: hidden; border-radius: 4px; }
+    .split-photo img { width:100%; height:100%; object-fit:cover; display:block; min-height:240px; }
+
+    /* ───── BREAD TABLE ───── */
+    .bread-table {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px;
+      background: rgba(200,149,108,.15);
+      border: 1px solid rgba(200,149,108,.15);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bread-group { background: var(--cream); padding: 1.2rem 1.4rem; }
+    .bread-group h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: .7rem;
+      border-bottom: 1px solid rgba(201,160,90,.3);
+      padding-bottom: .4rem;
+    }
+    .bread-item {
+      display: flex; justify-content: space-between;
+      font-size: .82rem; padding: .25rem 0;
+      color: var(--mocha);
+      border-bottom: 1px solid rgba(200,149,108,.1);
+    }
+    .bread-item:last-child { border:none; }
+
+    /* ───── MOCKTAIL NOTE ───── */
+    .mocktail-note {
+      background: var(--espresso);
+      color: var(--gold);
+      text-align: center;
+      padding: .8rem 1.5rem;
+      font-size: .82rem;
+      letter-spacing: .12em;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: var(--espresso);
+      color: rgba(250,243,234,.45);
+      text-align: center;
+      padding: 3rem 1.5rem;
+      font-size: .78rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    footer img { width: 60px; margin-bottom: 1rem; border-radius: 50%; opacity: .7; }
+
+    /* ───── RESPONSIVE ───── */
+    @media(max-width:600px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .section-header h2 { font-size: 1.6rem; }
+    }
+
+    /* ───── SCROLL FADE ───── */
+    .fade-up { opacity:0; transform:translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-up.visible { opacity:1; transform:translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <img class="hero-logo" src="images/L1.png" alt="Madras Chronicle Logo"/>
+  <p class="hero-tagline">A Chronicle of Flavours</p>
+  <p class="hero-subtitle">Chennai's Beloved Café &amp; Bistro</p>
+  <div class="scroll-hint">
+    <span></span>
+    Explore Menu
+  </div>
+</section>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav id="main-nav">
+  <a href="#starters">Starters</a>
+  <a href="#tandoori">Tandoori</a>
+  <a href="#nachos">Nachos</a>
+  <a href="#bites">Classic Bites</a>
+  <a href="#chaats">Chaats</a>
+  <a href="#bhatura">Bhatura</a>
+  <a href="#burgers">Burgers</a>
+  <a href="#freshmex">Fresh Mex</a>
+  <a href="#pizza">Pizza</a>
+  <a href="#pasta">Pasta</a>
+  <a href="#breads">Breads</a>
+  <a href="#curry">Curry &amp; Rice</a>
+  <a href="#china">Little China</a>
+  <a href="#sizzlers">Sizzlers</a>
+  <a href="#drinks">Drinks</a>
+  <a href="#desserts">Desserts</a>
+</nav>
+
+<div class="page">
+
+  <!-- ══ START ME UP ══ -->
+  <section id="starters">
+    <div class="section-header fade-up"><h2>Start Me Up</h2></div>
+    <div class="photo-strip fade-up">
+      <img src="images/ME1.png" alt="Starters"/>
+    </div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Garlic Bread Ricotta</span><span class="item-price">₹175</span></div>
+        <p class="item-desc">Crisp sourdough draped in whipped ricotta and roasted garlic — the perfect opening act.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Classic / Chipotle / Peri Peri Smashed Potatoes</span><span class="item-price">₹175</span></div>
+        <p class="item-desc">Rustic hand-smashed potatoes, golden and glorious. Pick your flavour, pick your mood.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Grilled Veggies</span><span class="item-price">₹195</span></div>
+        <p class="item-desc">Seasonal vegetables kissed by the grill, served with a herbaceous dipping sauce.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Country Rice</span><span class="item-price">₹150</span></div>
+        <p class="item-desc">Simple, comforting, rustic — country rice the way it should be.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Pita Bread</span><span class="item-price">₹75</span></div>
+        <p class="item-desc">Warm, pillowy pita fresh from the oven, ready for dipping.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Hummus with Pita</span><span class="item-price">₹175</span></div>
+        <p class="item-desc">Velvety house-blended hummus with a drizzle of olive oil and warm pita on the side.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Stuffed Crispy Mushroom Cups</span><span class="item-price">₹195</span></div>
+        <p class="item-desc">Button mushrooms brimming with a savoury, cheesy filling. Crispy perfection in every bite.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Hand Wrapped Cheese Sticks</span><span class="item-price">₹195</span></div>
+        <p class="item-desc">Oozing mozzarella wrapped by hand and fried until golden. Pull-apart indulgence.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Spicy Sriracha Potatoes</span><span class="item-price">₹195</span></div>
+        <p class="item-desc">Crunchy wedges tossed in fiery Sriracha glaze. For those who like it hot.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Crispy Chilli Corn Cups</span><span class="item-price">₹195</span></div>
+        <p class="item-desc">Sweet corn in a buttery spiced dressing, served in crispy shells. A party in a cup.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TANDOORI ══ -->
+  <section id="tandoori">
+    <div class="section-header fade-up"><h2>Tandoori</h2></div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Tandoori Garlic Potatoes</span><span class="item-price">₹225</span></div>
+        <p class="item-desc">Whole potatoes roasted in the tandoor with a garlic and spice rub. Earthy, smoky, divine.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Char Grilled Achari Paneer</span><span class="item-price">₹265</span></div>
+        <p class="item-desc">Cottage cheese marinated in tangy pickle spices, charred to perfection on open fire.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Peri Peri Paneer Tikka</span><span class="item-price">₹265</span></div>
+        <p class="item-desc">Paneer cubes in a bold peri peri marinade, grilled on skewers with crunchy peppers.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Old Delhi Paneer Tikka</span><span class="item-price">₹265</span></div>
+        <p class="item-desc">A tribute to the streets of old Delhi — paneer in a classic spiced yoghurt marinade.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Dahi Ka Sholey</span><span class="item-price">₹265</span></div>
+        <p class="item-desc">Hanging curd kebabs with aromatics — delicately smoky and melt-in-the-mouth.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Tandoori Baby Corn</span><span class="item-price">₹265</span></div>
+        <p class="item-desc">Tender baby corn grilled in the tandoor, served with mint chutney. A playful vegetarian delight.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ NACHOS ══ -->
+  <section id="nachos">
+    <div class="section-header fade-up"><h2>Nachos</h2></div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Tex Mex Nachos</span><span class="item-price">₹195</span></div>
+        <p class="item-desc">Secret pica de gallo and jalapeño fondue over a mountain of crispy tortilla chips. Addictive.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Mr. Bean</span><span class="item-price">₹225</span></div>
+        <p class="item-desc">Nachos loaded with refried beans, pica de gallo, crisp lettuce and molten fondue. A meal unto itself.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CLASSIC BITES ══ -->
+  <section id="bites">
+    <div class="section-header fade-up"><h2>Classic Bites</h2></div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Veg Cutlets</span><span class="item-price">₹145</span></div>
+        <p class="item-desc">Golden-fried vegetable cutlets, crispy outside, soft and spiced within.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Samosa</span><span class="item-price">₹145</span></div>
+        <p class="item-desc">The iconic flaky pastry stuffed with spiced potatoes. A forever classic.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Vegetable Roll</span><span class="item-price">₹145</span></div>
+        <p class="item-desc">Spiced vegetables wrapped in a crisp paratha roll — street-style satisfaction.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Vada Pav</span><span class="item-price">₹145</span></div>
+        <p class="item-desc">Mumbai's favourite — spiced potato vada in a soft pav with garlic chutney.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Masala Bread Pakoda</span><span class="item-price">₹145</span></div>
+        <p class="item-desc">Bread slices dipped in a spiced chickpea batter and deep-fried to golden bliss.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Grilled Vegetable Sandwich</span><span class="item-price">₹165</span></div>
+        <p class="item-desc">Crunchy pressed sandwich loaded with fresh vegetables and herb spreads.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Grilled Paneer Sandwich</span><span class="item-price">₹195</span></div>
+        <p class="item-desc">Smoky grilled paneer with chutneys nestled between toasted artisan bread.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CHAATS ══ -->
+  <section id="chaats">
+    <div class="section-header fade-up"><h2>Yummy Chaats</h2></div>
+    <div class="photo-strip fade-up">
+      <img src="images/ME1.png" alt="Chaat"/>
+    </div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pani Puri</span><span class="item-price">₹145</span></div><p class="item-desc">Hollow puris filled with tangy tamarind water and spiced potatoes. Pure nostalgia.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chowpatty Bhel</span><span class="item-price">₹145</span></div><p class="item-desc">Puffed rice tossed with chutneys, sev and vegetables — the beaches of Mumbai in a bowl.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Sev Puri</span><span class="item-price">₹145</span></div><p class="item-desc">Crispy flat puris piled with potato, chutneys and a generous crown of sev.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Dahi Papdi Chaat</span><span class="item-price">₹165</span></div><p class="item-desc">Crunchy papdi under a cool yoghurt veil with tamarind and green chutney. Blissful contrast.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Dahi Bhalla</span><span class="item-price">₹165</span></div><p class="item-desc">Fluffy lentil dumplings soaked in creamy yoghurt, topped with sweet and spicy chutneys.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Samosa Chaat</span><span class="item-price">₹165</span></div><p class="item-desc">Crushed samosa smothered in chole, chutneys and yoghurt. The ultimate comfort food mashup.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Dahi Wale Golgappe</span><span class="item-price">₹175</span></div><p class="item-desc">Golgappas filled with creamy dahi and tangy chutneys — a refreshing, indulgent twist.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Aloo Tikki</span><span class="item-price">₹145</span></div><p class="item-desc">Crispy potato patties served with yoghurt and chutneys. Simple, timeless perfection.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Ragada Pattice</span><span class="item-price">₹175</span></div><p class="item-desc">Potato patties in a rich white pea gravy, crowned with crispy toppings.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Raj Kachori</span><span class="item-price">₹175</span></div><p class="item-desc">A grand crispy shell cradling sprouts, curd, and an orchestra of chutneys.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Mumbai Vada Pao</span><span class="item-price">₹175</span></div><p class="item-desc">An elevated version of the iconic street snack — spicy, saucy and deeply satisfying.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Asli Makhan Pav Bhajji</span><span class="item-price">₹175</span></div><p class="item-desc">Buttery vegetable bhaji ladled beside toasted pav — Mumbai's soul on a plate.</p></div>
+    </div>
+  </section>
+
+  <!-- ══ BHATURA ══ -->
+  <section id="bhatura">
+    <div class="section-header fade-up"><h2>Crazy Channa Bhatura</h2></div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Channa</span><span class="item-price">₹165</span></div><p class="item-desc">Robust, slow-cooked chickpea curry with warming spices. North India's finest.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Channa Paneer</span><span class="item-price">₹195</span></div><p class="item-desc">Chickpeas and cottage cheese in a rich, spiced tomato base — doubly hearty, doubly delicious.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Plain Bhatura</span><span class="item-price">₹65</span></div><p class="item-desc">Light, pillowy deep-fried bread — the perfect partner for any channa.</p></div>
+    </div>
+  </section>
+
+  <!-- ══ BURGERS ══ -->
+  <section id="burgers">
+    <div class="section-header fade-up"><h2>Burgers — Will You Fill My Tummy?</h2></div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">It's My Trump</span><span class="item-price">₹245</span></div>
+        <p class="item-desc">Mushroom and potato burger stacked with jalapeños. Big, bold and unapologetic.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">The Al Pacino</span><span class="item-price">₹225</span></div>
+        <p class="item-desc">The old-school classic veg burger. Iconic, reliable, and always in style.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Bryan Adams</span><span class="item-price">₹245</span></div>
+        <p class="item-desc">A paneer-loaded burger for those who say they're not vegan. Strict paneer, serious flavour.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Marlin Monroe</span><span class="item-price">₹245</span></div>
+        <p class="item-desc">A bomb-shell burger with tobacco-infused spicy potato patty. Dramatic, smouldering, unforgettable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FRESH MEX ══ -->
+  <section id="freshmex">
+    <div class="section-header fade-up"><h2>The Fresh Mex</h2></div>
+    <div class="photo-strip fade-up">
+      <img src="images/ME6.png" alt="Tacos"/>
+    </div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Tacos</span><span class="item-price">₹340</span></div>
+        <p class="item-desc">Two warm tortillas with guacamole, sour cream, lettuce, pico, mixed cheese and citrus chili sauce. Choose crispy broccoli or country fried cottage cheese. Served with rice and beans.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Enchiladas</span><span class="item-price">₹350</span></div>
+        <p class="item-desc">Two baked enchiladas stuffed with ranchero cottage cheese and house cheese, topped with chipotle sauce, fondue blend, cilantro and housemade corn and black bean salsa. Served with rice and black beans.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Burritos</span><span class="item-price">₹375</span></div>
+        <p class="item-desc">Flour tortilla stuffed with exotic veggies, Mexican beans, pico de gallo, corn salsa, mixed cheese and guacamole. Drizzled with sour cream, garlic aioli and chipotle aioli. With black beans.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PIZZA ══ -->
+  <section id="pizza">
+    <div class="section-header fade-up"><h2>Pizza Cravings</h2></div>
+    <div class="photo-strip fade-up" style="grid-template-columns:1fr 1fr;">
+      <img src="images/ME2.png" alt="Green Chipotle Pizza"/>
+      <img src="images/ME7.png" alt="Paneer Tikka Pizza"/>
+    </div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Classic White Pizza</span><span class="item-price">₹320</span></div>
+        <p class="item-desc">All-time favourite plain cheese pizza with garlic. Simple, warm, timeless comfort.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Greek Chargrilled Pizza</span><span class="item-price">₹360</span></div>
+        <p class="item-desc">Caramelised onions, tomatoes, bell pepper and Ricotta cheese on a charred base.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Sun-Dried Tomato Pesto Pizza</span><span class="item-price">₹360</span></div>
+        <p class="item-desc">Sun-dried tomatoes, fragrant basil pesto and shaved Parmesan. Mediterranean on a pizza.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Green Pizza — Chipotle Style</span><span class="item-price">₹360</span></div>
+        <p class="item-desc">Baby corn, American corn, olive and mushroom on a vibrant chipotle base. Bold and green.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Paneer Tikka and Paprika Pizza</span><span class="item-price">₹380</span></div>
+        <p class="item-desc">India meets Italy — tikka-marinated paneer and smoky paprika on a cheesy canvas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PASTA ══ -->
+  <section id="pasta">
+    <div class="section-header fade-up"><h2>Classic Italian Pasta</h2></div>
+    <div class="photo-strip fade-up" style="grid-template-columns:1fr 1fr;">
+      <img src="images/ME4.png" alt="Baked Pasta"/>
+      <img src="images/ME5.png" alt="Creamy Pasta"/>
+    </div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Cilantro and Mushroom Alfredo</span><span class="item-price">₹310</span></div>
+        <p class="item-desc">Penne or fusilli sautéed with mushrooms in a rich, herbed creamy cheese sauce.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Primavera</span><span class="item-price">₹310</span></div>
+        <p class="item-desc">Sicilian tomato sauce with bell peppers, capers, broccoli, zucchini and sundried tomato.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Arabiatta</span><span class="item-price">₹310</span></div>
+        <p class="item-desc">Sicilian tomato, chili flakes, shaved Parmesan and roasted garlic. Rustic Italian fire.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Barbarossa</span><span class="item-price">₹310</span></div>
+        <p class="item-desc">Creamy white sauce with broccoli, chilli flakes and sundried tomato. Comfort in every swirl.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Agli-Olio-Pepproncino</span><span class="item-price">₹330</span></div>
+        <p class="item-desc">Olive oil, garlic, hot chilly flakes and Parmesan. The Italian purist's dream.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Lasagna Alla Verdure</span><span class="item-price">₹375</span></div>
+        <p class="item-desc">Layered exotic vegetables with duo sauce and Parmesan. A lovingly constructed masterpiece.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BREADS, CURRY, RICE ══ -->
+  <section id="breads">
+    <div class="section-header fade-up"><h2>Gourmet Breads</h2></div>
+    <div class="bread-table fade-up">
+      <div class="bread-group">
+        <h4>Kulcha</h4>
+        <div class="bread-item"><span>Plain</span><span>₹75</span></div>
+        <div class="bread-item"><span>Aloo Pyaz</span><span>₹95</span></div>
+        <div class="bread-item"><span>Paneer</span><span>₹125</span></div>
+      </div>
+      <div class="bread-group">
+        <h4>Naan</h4>
+        <div class="bread-item"><span>Plain</span><span>₹75</span></div>
+        <div class="bread-item"><span>Butter</span><span>₹95</span></div>
+        <div class="bread-item"><span>Garlic</span><span>₹95</span></div>
+        <div class="bread-item"><span>Cheesy Garlic</span><span>₹125</span></div>
+      </div>
+      <div class="bread-group">
+        <h4>Parathas</h4>
+        <div class="bread-item"><span>Lachha</span><span>₹75</span></div>
+        <div class="bread-item"><span>Mirchi</span><span>₹95</span></div>
+        <div class="bread-item"><span>Pudina</span><span>₹95</span></div>
+      </div>
+      <div class="bread-group">
+        <h4>Roti</h4>
+        <div class="bread-item"><span>Tandoori Roti</span><span>₹75</span></div>
+        <div class="bread-item"><span>Butter Roti</span><span>₹95</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="curry">
+    <div class="section-header fade-up"><h2>Curry Luscious</h2></div>
+    <div class="split-row fade-up">
+      <div>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-top"><span class="item-name">Leshuni Yellow Dal Tadka</span><span class="item-price">₹195</span></div><p class="item-desc">Garlic-kissed yellow dal with a sizzling tempering. Warmth in a bowl.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Dal Makhni</span><span class="item-price">₹225</span></div><p class="item-desc">Slow-cooked black lentils in a buttery tomato gravy. The north Indian classic.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Kadai Subzi</span><span class="item-price">₹225</span></div><p class="item-desc">Garden vegetables tossed in an aromatic kadai masala. Vibrant and wholesome.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Subzi Makhanwala</span><span class="item-price">₹225</span></div><p class="item-desc">Mixed vegetables simmered in a rich, buttery makhani gravy.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Dingri Mutter</span><span class="item-price">₹225</span></div><p class="item-desc">Mushrooms and peas in a delicately spiced gravy. Earthy and satisfying.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Dingri Makkai</span><span class="item-price">₹225</span></div><p class="item-desc">Mushrooms with sweet corn in a creamy, lightly spiced sauce.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Kadai Paneer</span><span class="item-price">₹265</span></div><p class="item-desc">Paneer and peppers in a robust kadai masala. A timeless vegetarian favourite.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Paneer Tikka Makhni</span><span class="item-price">₹265</span></div><p class="item-desc">Tandoor-kissed paneer in a velvety tomato-butter gravy. Double the love.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Paneer Lababdar</span><span class="item-price">₹265</span></div><p class="item-desc">Cottage cheese in a rich, tangy tomato onion sauce. Finger-licking good.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Butter Paneer</span><span class="item-price">₹265</span></div><p class="item-desc">Pillowy paneer in a smooth, mildly spiced butter sauce. Crowd-pleasing perfection.</p></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--copper);font-size:1.6rem;margin-bottom:1rem;">Rice</h3>
+        <div class="menu-grid">
+          <div class="menu-item"><div class="item-top"><span class="item-name">Steamed Rice / Jeera Rice</span><span class="item-price">₹95</span></div><p class="item-desc">The humble, perfect companion to any curry.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Subz Biriyani</span><span class="item-price">₹265</span></div><p class="item-desc">Fragrant basmati layered with vegetables and dum-cooked aromatics.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Sambar Rice</span><span class="item-price">₹195</span></div><p class="item-desc">A South Indian love letter — rice and sambar in soul-warming harmony.</p></div>
+          <div class="menu-item"><div class="item-top"><span class="item-name">Dal Kichidi</span><span class="item-price">₹195</span></div><p class="item-desc">Rice and lentils cooked together into a gentle, nourishing one-pot comfort.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ LITTLE CHINA ══ -->
+  <section id="china">
+    <div class="section-header fade-up"><h2>Little China</h2></div>
+    <div class="photo-strip fade-up">
+      <img src="images/ME8.png" alt="Hakka Noodles"/>
+    </div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Spring Hakka Noodles</span><span class="item-price">₹225</span></div><p class="item-desc">Wok-tossed noodles with crisp spring vegetables. Light, fresh and flavourful.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chilly Garlic Noodles</span><span class="item-price">₹225</span></div><p class="item-desc">Bold chilli and garlic tossed noodles. A fiery, garlicky dream for spice lovers.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Parched Butter Garlic Noodles</span><span class="item-price">₹250</span></div><p class="item-desc">Noodles tossed in a rich butter-garlic sauce. Indulgent and deeply satisfying.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Fried Rice</span><span class="item-price">₹195</span></div><p class="item-desc">Classic wok-fried rice with seasonal vegetables and aromatic soy.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Hot Garlic Rice</span><span class="item-price">₹225</span></div><p class="item-desc">Rice stir-fried in hot garlic sauce. Simple, punchy, irresistible.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pepper Butter Rice</span><span class="item-price">₹225</span></div><p class="item-desc">Buttery rice with cracked black pepper. Understated elegance in every bite.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Fiery Chilly Paneer</span><span class="item-price">₹275</span></div><p class="item-desc">Crispy paneer in a fiery chilli sauce with peppers and onions. Indo-Chinese at its finest.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chilly Gobi</span><span class="item-price">₹250</span></div><p class="item-desc">Cauliflower florets in a tangy, spicy Indo-Chinese sauce. Crunchy and addictive.</p></div>
+    </div>
+  </section>
+
+  <!-- ══ SIZZLERS ══ -->
+  <section id="sizzlers">
+    <div class="section-header fade-up"><h2>The Full Meal Sizzlers</h2></div>
+    <div class="photo-strip fade-up" style="grid-template-columns:1fr 1fr;">
+      <img src="images/ME3.png" alt="Sizzler Plate"/>
+    </div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Cream Cheese Steak</span><span class="item-price">₹425</span></div>
+        <p class="item-desc">Herbed rice paired with grilled paneer, creamy Sriracha sauce and butter-tossed veggies. The ultimate sizzler experience.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Everything Asian</span><span class="item-price">₹395</span></div>
+        <p class="item-desc">Classic tossed noodles with Asian veggies, black pepper sauce and 2 fried momos.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Asian Delight</span><span class="item-price">₹425</span></div>
+        <p class="item-desc">Thai rice, green curry, sambal, paneer satay and veg crackers. A pan-Asian celebration.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Noodle N Me</span><span class="item-price">₹425</span></div>
+        <p class="item-desc">Hakka noodle, chilly gobi, machurian and dimsum on one sizzling plate.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">The Great Indian</span><span class="item-price">₹425</span></div>
+        <p class="item-desc">Drool-worthy Makhni gravy with paneer tikka and parsley butter rice, with tandoori vegetables.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Americano</span><span class="item-price">₹425</span></div>
+        <p class="item-desc">Pink sauce pasta with a herb patty, potato wedges and fondue. American bistro, Indian heart.</p>
+      </div>
+      <div class="menu-item">
+        <div class="item-top"><span class="item-name">Mr. Local</span><span class="item-price">₹275</span></div>
+        <p class="item-desc">Vegetable tawa biriyani with raitha and paneer tikka makhni. Local flavour, global presentation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DRINKS ══ -->
+  <section id="drinks">
+    <div class="section-header fade-up"><h2>Drinks &amp; Desserts</h2></div>
+
+    <div class="mocktail-note fade-up">Mocktails — Glass ₹180 &nbsp;|&nbsp; Tower Glass ₹420</div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Virgin Mojitto</span></div><p class="item-desc">Lemon, mint, fizz and soda. Cool, light and eternally refreshing.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Jamoon Mary</span></div><p class="item-desc">Jamoon juice, tobacco salt and pepper. A smoky, tangy plot twist.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Sorber Summer</span></div><p class="item-desc">Basil, cucumber, lime, sugar, soda and lemon sorbet. Summer in a glass.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Strawberry Darjeeling</span></div><p class="item-desc">Strawberry juice, Darjeeling tea and honey. A poetic east-meets-fruit fusion.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Madras Cooler</span></div><p class="item-desc">Tender coconut, palm jaggery, nanari, ginger and lime. A true Chennai signature.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">The Melon-aire</span></div><p class="item-desc">Watermelon, orange and mint. Light, fruity and carefree.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">The Sunset Squeeze</span></div><p class="item-desc">Apple, orange and ginger. Golden hour in a glass.</p></div>
+    </div>
+
+    <div class="section-header fade-up" style="padding-top:3rem;"><h2>Shakes-in</h2></div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chikko and Nutella Shake</span><span class="item-price">₹175</span></div><p class="item-desc">Sapota sweetness meets hazelnut luxury. Thick, dreamy, decadent.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Coca Cola Shake</span><span class="item-price">₹175</span></div><p class="item-desc">An ice-cream and cola fusion that defies logic and delights completely.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Berry Blast</span><span class="item-price">₹175</span></div><p class="item-desc">A riot of berries blended into a vibrant, antioxidant-rich shake.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">German Chocolate Shake</span><span class="item-price">₹175</span></div><p class="item-desc">Deep, dark chocolate in liquid form. For the serious chocolate devotee.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Pink Lemonade</span><span class="item-price">₹175</span></div><p class="item-desc">Tangy, rosy, slightly sweet. The drink that always turns heads.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Paan &amp; Basil Ice Tea</span><span class="item-price">₹175</span></div><p class="item-desc">An aromatic twist on iced tea — paan meets Italian basil for a curious, delicious surprise.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Sweet Lime Soda</span><span class="item-price">₹150</span></div><p class="item-desc">The simplest pleasures — musambi, soda and a pinch of salt.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Chocolate Hazelnut Cold Coffee</span><span class="item-price">₹175</span></div><p class="item-desc">Cold brew espresso swirled with chocolate and hazelnut. Café perfection.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Cocoa Blast</span><span class="item-price">₹175</span></div><p class="item-desc">An intense cocoa hit for those who need their chocolate fix — fast.</p></div>
+    </div>
+
+    <div class="section-header fade-up" style="padding-top:3rem;"><h2>Brew Me Up</h2></div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Filter Coffee</span><span class="item-price">₹55</span></div><p class="item-desc">South India's finest — frothy, strong and soul-warming. The Madras Chronicle signature.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Elachi Tea</span><span class="item-price">₹45</span></div><p class="item-desc">Fragrant cardamom tea steeped to perfection. A quiet, aromatic ritual.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Masala Tea</span><span class="item-price">₹45</span></div><p class="item-desc">Chai with warming spices — ginger, cardamom, clove. The original comfort drink.</p></div>
+    </div>
+
+    <div class="section-header fade-up" style="padding-top:3rem;"><h2>Regulars</h2></div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Coke Can</span><span class="item-price">₹75</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Coke Zero</span><span class="item-price">₹90</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Red Bull</span><span class="item-price">₹150</span></div></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Mineral Water 500ml</span><span class="item-price">₹35</span></div></div>
+    </div>
+  </section>
+
+  <!-- ══ DESSERTS ══ -->
+  <section id="desserts">
+    <div class="section-header fade-up"><h2>Desserts</h2></div>
+    <div class="menu-grid fade-up">
+      <div class="menu-item"><div class="item-top"><span class="item-name">Red Velvette Jars</span><span class="item-price">₹225</span></div><p class="item-desc">Layers of red velvet cake and cream cheese frosting in a jar. Irresistibly pretty and rich.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Devil Lava Cakes</span><span class="item-price">₹225</span></div><p class="item-desc">Warm chocolate cake with a molten, gooey lava centre. Sinful and spectacular.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Walnut Brownie</span><span class="item-price">₹225</span></div><p class="item-desc">Dense, fudgy chocolate brownie studded with walnuts. A classic done right.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">German Chocolate Mousse</span><span class="item-price">₹275</span></div><p class="item-desc">Airy yet deeply chocolatey mousse with a German chocolate twist. Light indulgence.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Oreo Delight</span><span class="item-price">₹225</span></div><p class="item-desc">Layers of Oreo and cream in a decadent dessert jar. Childhood in a spoon.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Rasmalai Jars</span><span class="item-price">₹195</span></div><p class="item-desc">Delicate rasmalai sponges drenched in saffron-scented milk. A celebratory Indian classic.</p></div>
+      <div class="menu-item"><div class="item-top"><span class="item-name">Jamoon Jars</span><span class="item-price">₹195</span></div><p class="item-desc">Gulab jamoons soaked in rose syrup, layered in a jar. Sweet, sticky perfection.</p></div>
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+<footer>
+  <img src="images/L1.png" alt="Madras Chronicle"/>
+  <p>Madras Chronicle &nbsp;·&nbsp; Chennai</p>
+  <p style="margin-top:.5rem;font-size:.65rem;opacity:.5;">All prices inclusive of taxes &nbsp;·&nbsp; Pure Vegetarian</p>
+</footer>
+
+<script>
+  // Scroll-based fade-in
+  const faders = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  faders.forEach(f => observer.observe(f));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) cur = s.id; });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+</script>
+</body>
+</html>
